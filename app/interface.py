@@ -239,7 +239,14 @@ class Rubrica():
     # Controllo che il numero non sia già presente in rubrica
     if cell in self.rubrica['Numeri Cellulare'].keys():
       # Se il numero è già in rubrica restituisco l'informazione sul nome del contatto già esistente
-      info = (f"Numero di cellulare già salvato con il nome: {self.rubrica['Numeri Cellulare'][cell]}")
+      contact_id = self.rubrica['Numeri Cellulare'][cell]
+
+      try:
+        contact = self.rubrica['Contatti'][contact_id]
+      except KeyError:
+        contact = self.rubrica['Contatti Speciali'][contact_id]
+
+      info = (f"Numero di cellulare già salvato con il nome: {contact.get('Nome')} {contact.get('Cognome')}")
       return info
       # Sennò ritorno il numero di cellulare
     else:
@@ -253,7 +260,12 @@ class Rubrica():
     # Richiedo nome e cognome e controllo che non sia già presente un contatto
     # omonimo in rubrica
     print('Inizio inserimento dati. Scrivere "exit" in qualsiasi momento per uscire')
-    nome, cognome = Request._request_id()
+    while True:
+      nome, cognome = Request._request_id()
+      if not Validator._is_valid_contact_name(nome, cognome):
+        print('Almeno uno dei campi tra nome e cognome non deve essere vuoto, riprova.')
+      else:
+        break
 
     # Se l'utente ha digitato exit, nome sarà un None e si esce dalla procedura
 

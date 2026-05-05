@@ -24,6 +24,13 @@ class Validator:
       return False
 
   @staticmethod
+  def _is_valid_contact_name(nome, cognome):
+    """
+    Controlla che il nome utente non sia vuoto
+    """
+    return (len(nome) > 0 or len(cognome) > 0)
+
+  @staticmethod
   def _is_valid_cell_number(cellulare):
     """
     Controlla che il numero di cellulare sia valido
